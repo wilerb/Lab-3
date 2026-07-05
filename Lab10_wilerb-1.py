@@ -1,4 +1,5 @@
 from pathlib import Path
+import string
 
 class WorldAnalyser:
     def __init__(self, filepath):
@@ -8,10 +9,18 @@ class WorldAnalyser:
         try:
             if self.__filepath.exists():
                 print(f"processing {self.__filepath}")
+
             with self.__filepath.open() as file:
-                contnet = file.read() 
+                trans_table = str.maketrans("", "" , string.punctuation)
+                for line in self.__filepath:
+                    line = line.tranlate(trans_table)
+                    line = line.lower()
+                    line = line.split
+
         except:
             print("Sorry your file cannot be reached ")
+            return False 
+        
 
 
     
@@ -53,3 +62,4 @@ def main():
             print("*You must Enter a number  between 1-5 !! ")
     
 
+print(string.punctuation)
