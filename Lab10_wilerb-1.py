@@ -1,9 +1,18 @@
-from pathlib import path
+from pathlib import Path
 
 class WorldAnalyser:
     def __init__(self, filepath):
-        self.__filepath = path(filepath)
+        self.__filepath = Path(filepath)
         self.__world_freq = {}
+    def process_file(self):
+        try:
+            if self.__filepath.exists():
+                print(f"processing {self.__filepath}")
+            with self.__filepath.open() as file:
+                contnet = file.read() 
+        except:
+            print("Sorry your file cannot be reached ")
+
 
     
 
@@ -12,10 +21,35 @@ class WorldAnalyser:
 
 
 def main():
-    print("--- Word Analyzer ---")
-    print("Please select a file to analyze:")
-    print("1. Moby Dick (Chapter 1")
-    print("2. Frankenstein (Chapter 1")
-    print("3. Alice in Wonderland (Chapter 1")
-    print("4. Pride and Prejudice (Chapter 1")
-    print("5. Exit")
+    while True:
+
+        print("--- Word Analyzer ---")
+        print("Please select a file to analyze:")
+        print("1. Princess Mars")
+        print("2. Tarzan")
+        print("3. Treasure Island")
+        print("4. Monte Cristo  (Chapter 1")
+        print("5. Exit")
+
+        user_input = input("Enter your choice")
+
+        stories = {1: Path("princess_mars.txt"),  
+                2: Path("Tarzan.txt"),
+                3: Path("treasure_island.txt"),
+                4: Path("monte_cristo.txt")}
+        
+        if user_input == 1:
+            break 
+        elif user_input == 2:
+            break 
+        elif user_input == 3:
+            break 
+        elif user_input == 4:
+            break 
+        elif user_input == 5:
+            break
+        
+        else:
+            print("*You must Enter a number  between 1-5 !! ")
+    
+
