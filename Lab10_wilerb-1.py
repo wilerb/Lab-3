@@ -8,9 +8,9 @@ class WorldAnalyser:
     def process_file(self):
         try:
             if self.__filepath.exists():
-                print(f"processing {self.__filepath}")
+                print(f"\n Processing {self.__filepath}")
 
-            with self.__filepath.open() as file:
+            with self.__filepath.open(encoding="utf-8") as file:
                 trans_table = str.maketrans("", "" , string.punctuation)
                 for line in file:
                     line = line.translate(trans_table)
@@ -24,14 +24,15 @@ class WorldAnalyser:
             return True             
 
 
-        except:
-            print("Sorry your file cannot be reached ")
+        except Exception as e:
+            print(e)
+            print(f"\n*SORRY THE FILE '{self.__filepath}' COULD NOT BE REACHED\n ")
             return False 
     
     def print_report(self):
         sorted_dict = sorted(self.__world_freq)
         for i in sorted_dict :
-            print(f"[i] :: self.__world_freq[i] ")
+            print(f"{i} :: {self.__world_freq[i]} ")
     
         
 
@@ -53,24 +54,24 @@ def main():
         print("4. Monte Cristo  (Chapter 1")
         print("5. Exit")
 
-        user_input = input("Enter your choice")
+        user_input = input("Enter your choice(1-5): ")
 
-        stories = {1: Path("princess_mars.txt"),  
-                2: Path("Tarzan.txt"),
-                3: Path("treasure_island.txt"),
-                4: Path("monte_cristo.txt")}
+        stories = {"1": "princess_mars.txt",  
+                "2": "Tarzan.txt",
+                "3": "treasure_island.txt",
+                "4": "monte_cristo.txt"}
         
-        if user_input == 1:
-            break 
-        elif user_input == 2:
-            break 
-        elif user_input == 3:
-            break 
-        elif user_input == 4:
-            break 
-        elif user_input == 5:
-            break
+        if user_input == "5":
+            print("Thank you for using this program")
+            
+        if user_input in stories:
+            file_name = stories[user_input]
+            analyzer = WorldAnalyser(file_name)
+            
+            if analyzer.process_file():
+                analyzer.print_report()
         
         else:
-            print("*You must Enter a number  between 1-5 !! ")
+            print("\n*YOU MUST ENTER A NUMBER 1-5 !!\n ")
     
+main()
