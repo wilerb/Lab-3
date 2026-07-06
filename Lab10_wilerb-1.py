@@ -12,14 +12,27 @@ class WorldAnalyser:
 
             with self.__filepath.open() as file:
                 trans_table = str.maketrans("", "" , string.punctuation)
-                for line in self.__filepath:
-                    line = line.tranlate(trans_table)
+                for line in file:
+                    line = line.translate(trans_table)
                     line = line.lower()
-                    line = line.split
+                    words = line.split()
+                    for i in words:
+                        if i  in self.__world_freq:
+                         self.__world_freq[i] += 1 
+                        else:
+                            self.__world_freq[i] = 1 
+            return True             
+
 
         except:
             print("Sorry your file cannot be reached ")
             return False 
+    
+    def print_report(self):
+        sorted_dict = sorted(self.__world_freq)
+        for i in sorted_dict :
+            print(f"[i] :: self.__world_freq[i] ")
+    
         
 
 
@@ -61,5 +74,3 @@ def main():
         else:
             print("*You must Enter a number  between 1-5 !! ")
     
-
-print(string.punctuation)
