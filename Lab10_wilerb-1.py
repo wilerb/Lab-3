@@ -26,8 +26,7 @@ class WorldAnalyser:
             return True             
 
 
-        except Exception as e:
-            print(e)
+        except:
             print(f"\n*SORRY THE FILE '{self.__filepath}' COULD NOT BE REACHED\n ")
             return False 
     
@@ -48,7 +47,7 @@ class WorldAnalyser:
 def main():
     while True:
 
-        print("--- Word Analyzer ---")
+        print("\n--- Word Analyzer ---")
         print("Please select a file to analyze:")
         print("1. Princess Mars")
         print("2. Tarzan")
@@ -64,7 +63,9 @@ def main():
                 "4": "monte_cristo.txt"}
         
         if user_input == "5":
-            print("Thank you for using this program")
+            print(" \nThank You For Using Our Program!!\n")
+
+            break
             
         if user_input in stories:
             file_name = stories[user_input]
@@ -75,5 +76,6 @@ def main():
         
         else:
             print("\n*YOU MUST ENTER A NUMBER 1-5 !!\n ")
+        input("Press Enter to continue")
     
 main()
