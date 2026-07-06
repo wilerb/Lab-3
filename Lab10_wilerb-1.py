@@ -11,7 +11,9 @@ class WorldAnalyser:
                 print(f"\n Processing {self.__filepath}")
 
             with self.__filepath.open(encoding="utf-8") as file:
-                trans_table = str.maketrans("", "" , string.punctuation)
+                extra_punctuation = chr(8220) + chr(8221) + chr(8216) + chr(8217) + chr(8226)
+                all_punctuation = string.punctuation + extra_punctuation
+                trans_table = str.maketrans("", "", all_punctuation)
                 for line in file:
                     line = line.translate(trans_table)
                     line = line.lower()
@@ -51,7 +53,7 @@ def main():
         print("1. Princess Mars")
         print("2. Tarzan")
         print("3. Treasure Island")
-        print("4. Monte Cristo  (Chapter 1")
+        print("4. Monte Cristo")
         print("5. Exit")
 
         user_input = input("Enter your choice(1-5): ")
